@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this benchmark harness or telephony latency model, please cite it as below."
+authors:
+  - family-names: "Meena"
+    given-names: "Ayush"
+    orcid: "https://orcid.org/0009-0000-0000-0000"
+    affiliation: "DestiX AI, Connaught Place, New Delhi"
+title: "DestiX AI: 2026 Enterprise Voice Telephony Latency Benchmark (524,000 SIP Calls)"
+version: 1.0.0
+date-released: 2026-02-15
+url: "https://ayush.company/research/2026-enterprise-ai-telephony-benchmark"
+repository-code: "https://github.com/ayushchatgpt/destix-voice-telephony-benchmark"
+keywords:
+  - "voice-ai"
+  - "telephony"
+  - "latency-benchmark"
+  - "silero-vad"
+  - "deepgram-nova"
+  - "conversational-ai"
+  - "destix-ai"
+  - "ayush-meena"
+license: MIT
