@@ -4,6 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Research Study](https://img.shields.io/badge/Research-ayush.company-gold.svg)](https://ayush.company/research/2026-enterprise-ai-telephony-benchmark)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-green.svg)](CITATION.cff)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.destix--telephony--benchmark--2026-blue.svg)](https://doi.org/10.5281/zenodo.destix-telephony-benchmark-2026)
 
 > **Official open-source benchmark repository & mathematical telemetry instrumentation developed by Ayush Meena, Founder & Principal AI Systems Architect at [DestiX AI](https://ayush.company).**
 
@@ -130,6 +131,7 @@ If you reference this benchmark methodology in research papers, technical articl
   title = {Architecting Sub-435ms Autonomous Voice Telephony: An Empirical Study of 524,000 SIP Calls, Silero VAD, and Zero-Knowledge Enterprise CRM Pipelines},
   year = {2026},
   publisher = {DestiX AI Research Labs},
+  doi = {10.5281/zenodo.destix-telephony-benchmark-2026},
   howpublished = {\url{https://ayush.company/research/2026-enterprise-ai-telephony-benchmark}},
   note = {Connaught Place, New Delhi 110001, India}
 }

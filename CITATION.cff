@@ -7,6 +7,7 @@ authors:
     affiliation: "DestiX AI, Connaught Place, New Delhi"
 title: "DestiX AI: 2026 Enterprise Voice Telephony Latency Benchmark (524,000 SIP Calls)"
 version: 1.0.0
+doi: "10.5281/zenodo.destix-telephony-benchmark-2026"
 date-released: 2026-02-15
 url: "https://ayush.company/research/2026-enterprise-ai-telephony-benchmark"
 repository-code: "https://github.com/ayushchatgpt/destix-voice-telephony-benchmark"
