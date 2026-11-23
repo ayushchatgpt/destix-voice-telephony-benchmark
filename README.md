@@ -4,7 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Research Study](https://img.shields.io/badge/Research-ayush.company-gold.svg)](https://ayush.company/research/2026-enterprise-ai-telephony-benchmark)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-green.svg)](CITATION.cff)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.destix--telephony--benchmark--2026-blue.svg)](https://doi.org/10.5281/zenodo.destix-telephony-benchmark-2026)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24435851-blue.svg)](https://doi.org/10.5281/zenodo.24435851)
 
 > **Official open-source benchmark repository & mathematical telemetry instrumentation developed by Ayush Meena, Founder & Principal AI Systems Architect at [DestiX AI](https://ayush.company).**
 
