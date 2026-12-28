@@ -1,23 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this benchmark harness or telephony latency model, please cite it as below."
+message: "If you cite this probe harness, erratum, or repository, use the metadata below and read ERRATUM_V2_1.md before referencing archived v1/v2 records."
 authors:
   - family-names: "Meena"
     given-names: "Ayush"
-    orcid: "https://orcid.org/0009-0000-0000-0000"
     affiliation: "DestiX AI, Connaught Place, New Delhi"
-title: "DestiX AI: 2026 Enterprise Voice Telephony Latency Benchmark (524,000 SIP Calls)"
-version: 1.0.0
-doi: "10.5281/zenodo.24435851"
-date-released: 2026-02-15
+    email: "destix@ayush.company"
+title: "DestiX AI Voice & Network Transport Probe Harness & v2.1 Erratum"
+version: 2.1.0
+doi: "10.5281/zenodo.24435850"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24435850"
+    description: "Concept DOI resolving to the latest archival version on CERN Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25707755"
+    description: "Archived v2.0.0 release on CERN Zenodo (historical summary table withdrawn in v2.1.0)"
+  - type: doi
+    value: "10.5281/zenodo.24435851"
+    description: "Archived v1.0.0 release on CERN Zenodo (superseded and withdrawn claims documented in ERRATUM_V2_1.md)"
+date-released: 2026-12-28
 url: "https://ayush.company/research/2026-enterprise-ai-telephony-benchmark"
 repository-code: "https://github.com/ayushchatgpt/destix-voice-telephony-benchmark"
 keywords:
   - "voice-ai"
-  - "telephony"
-  - "latency-benchmark"
-  - "silero-vad"
-  - "deepgram-nova"
-  - "conversational-ai"
+  - "network-telemetry"
+  - "reproducible-harness"
+  - "erratum"
+  - "sip-rtp"
   - "destix-ai"
-  - "ayush-meena"
 license: MIT

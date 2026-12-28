@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at_utc": "2026-12-28T06:27:57.775616+00:00",
+  "clock_source": "time.perf_counter_ns",
+  "python_version": "3.12.3",
+  "os": "Windows 11",
+  "machine": "AMD64",
+  "iterations_per_target": 3,
+  "total_probes_executed": 18,
+  "raw_jsonl_sha256": "c3b73fb9d6189c0f9147081397df641fe64496fe55f86f8abf6695f67db65ea1",
+  "vendor_disclosure": "Authored by Ayush Meena / DestiX AI (destix@ayush.company). Hardware & network timing reflects the execution environment of the machine running this harness."
+}

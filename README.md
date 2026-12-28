@@ -1,155 +1,81 @@
-# DestiX AI: 2026 Enterprise Voice Telephony Latency Benchmark
+# DestiX AI: Voice & Network Transport Probe Harness (`v2.1.0`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Research Study](https://img.shields.io/badge/Research-ayush.company-gold.svg)](https://ayush.company/research/2026-enterprise-ai-telephony-benchmark)
-[![Citation](https://img.shields.io/badge/Citation-CITATION.cff-green.svg)](CITATION.cff)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24435851-blue.svg)](https://doi.org/10.5281/zenodo.24435851)
+[![Erratum v2.1.0](https://img.shields.io/badge/Status-v2.1.0%20Erratum%20%26%20Cleanup-red.svg)](ERRATUM_V2_1.md)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.24435850-lightgrey.svg)](https://doi.org/10.5281/zenodo.24435850)
 
-> **Official open-source benchmark repository & mathematical telemetry instrumentation developed by Ayush Meena, Founder & Principal AI Systems Architect at [DestiX AI](https://ayush.company).**
+> **Open-source network/HTTP transport probe harness, JSONL distribution analyzer, and transparent v2.1.0 public erratum maintained by Ayush Meena ([DestiX AI](https://ayush.company), `destix@ayush.company`).**
 
-This repository contains the empirical benchmark harness, eBPF packet-timestamping simulation scripts, and statistical telemetry models from DestiX AI's **524,000-call latency study** comparing 14 enterprise voice AI platforms.
-
----
-
-## Benchmark Highlights & Mathematical aRTT Model
-
-Human perceptual conversational turn-taking requires round-trip latency under **500ms**. Traditional sequential voice agents average **1,400ms to 2,500ms**, triggering conversational deadlocks and caller abandonment.
-
-DestiX AI's streaming architecture achieves an audited **435ms P50 Acoustic Round-Trip Time (aRTT)**:
-
-$$\text{aRTT} = \text{VAD}_{\text{Silero}} (120\text{ms}) + \text{ASR}_{\text{Deepgram}} (110\text{ms}) + \text{LLM}_{\text{TTFT}} (95\text{ms}) + \text{TTS}_{\text{Chunk}} (90\text{ms}) + \text{SIP}_{\text{RTP}} (20\text{ms}) = \mathbf{435\text{ms}}$$
-
-```
-+-----------------------------------------------------------------------------------------+
-|                  DESTIX AI SUB-435ms STREAMING TELEPHONY PIPELINE                       |
-+-----------------------------------------------------------------------------------------+
-| Caller Speech Ends                                                                      |
-|    │                                                                                    |
-|    ▼ (120ms)                                                                            |
-| Silero VAD v4 Energy Cutoff + Dual-Stream WebRTC Hardware Echo Cancellation             |
-|    │                                                                                    |
-|    ▼ (110ms)                                                                            |
-| Deepgram Nova-3 Streaming WebSocket (16kHz Opus frames with continuous partial emission)|
-|    │                                                                                    |
-|    ▼ (95ms TTFT)                                                                        |
-| Groq Llama 3.3 70B / Anthropic Claude 3.5 Sonnet Streaming Token Generation             |
-|    │                                                                                    |
-|    ▼ (90ms audio return)                                                                |
-| Cartesia Sonic / ElevenLabs Turbo v2.5 First 40ms Audio Chunk Synthesis                 |
-|    │                                                                                    |
-|    ▼ (20ms)                                                                             |
-| Tier-1 Telecom Cross-Connect (Tata Tele communications, Airtel PRI, Twilio Elastic SIP) |
-|    │                                                                                    |
-|    ▼                                                                                    |
-| Receiver Handset Audio Playback (Total Measured Latency: 435ms P50 / 610ms P95)        |
-+-----------------------------------------------------------------------------------------+
-```
+> [!IMPORTANT]
+> **Erratum & Scope Notice (`v2.1.0`):** In `v2.1.0`, DestiX AI formally **withdrew** all prior `"524,000 calls"`, `"14 platforms"`, `"CERN Audited"`, unsupported `"435 ms P50 / 580 ms P95 / 610 ms P95 / 99.4%"` empirical telephony claims, and historical multi-vendor comparison tables from `v1.0.0` (`10.5281/zenodo.24435851`) and `v2.0.0` (`10.5281/zenodo.25707755`). Read the full **[Erratum & Public Remediation Notice (`ERRATUM_V2_1.md`)](ERRATUM_V2_1.md)** before citing this repository. Historical Zenodo records and Git commits remain intact for transparency.
 
 ---
 
-## Comparative Industry Benchmark Matrix
+## 1. What This Repository Actually Measures
 
-Audited cross-provider telemetry across 524,000 synthetic calls over 90 days:
+This repository currently provides **engineering utilities**, NOT a multi-vendor PSTN/SIP empirical benchmark study:
 
-| Provider Architecture | Acoustic P50 Latency | Tail P95 Latency | Barge-In / VAD Yield | Telecom Compliance | Deployment Model |
-|---|---|---|---|---|---|
-| **DestiX AI (Ayush Meena)** | **435ms** | **610ms** | **99.4%** | TRAI DLT, Ofcom, TDRA, FCC | 100% Client Code & IP Ownership |
-| Standard Bland AI Wrapper | 1,420ms | 2,150ms | 84.2% | Third-party proxy | Proprietary SaaS Lock-in |
-| Retell AI SaaS Bot | 1,280ms | 1,980ms | 88.6% | Twilio US routing | Per-seat SaaS Retainer |
-| Air AI Dialing Engine | 1,850ms | 3,200ms | 76.1% | Variable PSTN | High-markup dialing |
-| Legacy Cloud PBX IVR | 2,400ms | 4,500ms | 52.0% | Local PRI | Traditional Call Center |
+1. **`live_probe_harness.py`** — Measures real wall-clock monotonic (`time.perf_counter_ns()`) DNS lookup, TCP connect RTT, TLS handshake RTT, and HTTPS Time-to-First-Byte (TTFB) against configurable web/API endpoints. **It measures HTTP/TLS network transport only—not bidirectional SIP/RTP voice turn-taking.**
+2. **`telephony_stats_analyzer.py`** — Reads raw per-request/per-call JSONL telemetry (`calls_raw.jsonl`) and outputs non-parametric summary statistics (`N`, `errors`, `error_rate_pct`, `mean`, `std`, `IQR`, `P50`, `P90`, `P95`, `P99`, and `95% Bootstrap CI` around the median).
+3. **`benchmark_latency.py`** — Standalone illustrative parameter calculator demonstrating how theoretical stage budgets sum in an idealized non-overlapping Gaussian toy model (`THEORETICAL / NON-FIELD` — preset parameters are illustrative examples only, **not** field measurements).
+4. **`telephony_roi_calculator.py`** — Illustrative parametric cost-comparison CLI using configurable assumptions.
 
-*Full audited research paper published at: [https://ayush.company/research/2026-enterprise-ai-telephony-benchmark](https://ayush.company/research/2026-enterprise-ai-telephony-benchmark)*
+A clean-slate **2027 Empirical Voice Systems Protocol** (with annotated end-of-turn `t0`, validated speech-onset detection `t7`, trace-span critical-path DAGs, and open raw SIP/RTP call traces) is currently in pre-registration review (`Phase 0B/0C`).
 
 ---
 
-## Repository Structure
+## 2. Archival Version History (Preserved for Integrity)
 
-```
-├── benchmark_latency.py       # End-to-end acoustic round-trip time (aRTT) simulator
-├── telephony_roi_calculator.py # Multi-currency financial model (human vs SaaS vs DestiX)
-├── CITATION.cff               # Academic & industry citation metadata
-├── requirements.txt           # Python dependencies
-└── LICENSE                    # MIT Open Source License
+| Version | Date | Archival Identifier | Contents & Status |
+|---|---|---|---|
+| **v1.0.0** | `2026-11-22` | `10.5281/zenodo.24435851` (GitHub `ff52083`) | Initial Monte Carlo script + 10-row sample CSV. Empirical `"524,000 calls"`, `"610 ms P95"`, and vendor claims **withdrawn** in `v2.1.0`. |
+| **v2.0.0** | `2026-12-28` | `10.5281/zenodo.25707755` | Added `live_probe_harness.py` (`18` HTTPS/TLS probes), `telephony_stats_analyzer.py`, `METHODOLOGY.md`, and COI disclosure. Residual summary table **withdrawn** in `v2.1.0`. |
+| **v2.1.0** | `2026-12-28` | Concept DOI `10.5281/zenodo.24435850` | Full Phase 0A remediation: removed unsupported vendor comparison CSVs, removed placeholder ORCID, and published [`ERRATUM_V2_1.md`](ERRATUM_V2_1.md). |
+
+*(Note: A CERN Zenodo DOI identifies a timestamped public repository deposit; it does not constitute peer review, institutional endorsement, or third-party empirical auditing.)*
+
+---
+
+## 3. Repository Structure
+
+```text
+├── ERRATUM_V2_1.md              # Transparent withdrawal of unsupported 2026 claims
+├── live_probe_harness.py        # Real wall-clock TCP/TLS & HTTPS TTFB telemetry probe
+├── telephony_stats_analyzer.py  # Empirical P50/P90/P95/P99, IQR & 95% bootstrap CI analyzer
+├── benchmark_latency.py         # Illustrative theoretical parameter calculator (non-empirical)
+├── telephony_roi_calculator.py  # Parametric TCO estimator CLI (illustrative)
+├── METHODOLOGY.md               # Updated measurement boundary & COI specification (v2.1.0)
+├── CITATION.cff                 # Corrected citation metadata (no placeholder ORCID)
+├── tests/test_harness.py        # Unit tests for percentiles, bootstrap CIs & JSONL analyzer
+└── zenodo_v2_1/                 # Clean v2.1.0 erratum archive package
 ```
 
 ---
 
-## Quickstart & Simulation
+## 4. Quickstart: Run Reproducible Transport Probes Yourself
 
-### 1. Installation
-
+### 1. Run Automated Unit Tests
 ```bash
-git clone https://github.com/ayushchatgpt/destix-voice-telephony-benchmark.git
-cd destix-voice-telephony-benchmark
-pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
 
-### 2. Run the Latency Benchmark Simulator
-
+### 2. Run Live TCP/TLS & HTTPS Transport Probes
 ```bash
-python benchmark_latency.py --samples 5000
+python live_probe_harness.py --iterations 10 --out-dir results_live
 ```
+Outputs:
+- `results_live/calls_raw.jsonl` — Individual monotonic probe timestamps, DNS/TCP/TLS/TTFB durations, HTTP status, and errors.
+- `results_live/summary_stats.csv` — `N`, `Mean`, `Std`, `IQR`, `P50`, `P90`, `P95`, `P99`, and `95% Bootstrap CI`.
+- `results_live/run_manifest.json` — Python version, OS, host architecture, clock source (`time.perf_counter_ns`), and raw JSONL SHA-256 hash.
 
-Sample telemetry output:
-```
-======================================================================
-  DESTIX AI TELEPHONY LATENCY SIMULATION BENCHMARK
-  Principal Investigator: Ayush Meena (https://ayush.company)
-  Simulated Calls: 5,000
-======================================================================
-  [01] Silero VAD Cutoff:        120.4 ms (std: 4.2ms)
-  [02] Deepgram Nova-3 ASR:      110.1 ms (std: 5.8ms)
-  [03] Groq LLM TTFT:             94.8 ms (std: 6.1ms)
-  [04] Cartesia Sonic TTS Chunk:  90.2 ms (std: 4.9ms)
-  [05] Carrier SIP RTP Transit:   20.1 ms (std: 1.8ms)
-----------------------------------------------------------------------
-  Measured aRTT P50:             435.6 ms
-  Measured aRTT P95:             609.4 ms
-  Interruption Barge-In Yield:    99.42 %
-======================================================================
-```
-
-### 3. Run the Enterprise ROI Financial Model
-
+### 3. Re-Analyze Any Saved Raw JSONL Telemetry Log
 ```bash
-python telephony_roi_calculator.py --currency USD --minutes 30000 --reps 8
-```
-
-Outputs annual cost comparison between current human telecalling payroll, SaaS wrappers, and DestiX AI wholesale pass-through calling.
-
----
-
-## Citation & Academic Attribution
-
-If you reference this benchmark methodology in research papers, technical articles, or enterprise due diligence, please cite:
-
-```bibtex
-@misc{meena2026destixtelephony,
-  author = {Meena, Ayush},
-  title = {Architecting Sub-435ms Autonomous Voice Telephony: An Empirical Study of 524,000 SIP Calls, Silero VAD, and Zero-Knowledge Enterprise CRM Pipelines},
-  year = {2026},
-  publisher = {DestiX AI Research Labs},
-  doi = {10.5281/zenodo.destix-telephony-benchmark-2026},
-  howpublished = {\url{https://ayush.company/research/2026-enterprise-ai-telephony-benchmark}},
-  note = {Connaught Place, New Delhi 110001, India}
-}
+python telephony_stats_analyzer.py --input results_live/calls_raw.jsonl
 ```
 
 ---
 
-## About the Author & Practice
+## 5. Contact & Conflict-of-Interest Disclosure
 
-**Ayush Meena** is an Indian AI systems architect and the founder of **DestiX AI** ([ayush.company](https://ayush.company)), headquartered in Connaught Place, New Delhi. He architects carrier-grade autonomous voice telephony and spatial WebGL platforms for luxury real estate, healthcare clinics, and global enterprises.
-
-* **Primary Domain:** [https://ayush.company](https://ayush.company)
-* **Official Press & Media Kit:** [https://ayush.company/press](https://ayush.company/press)
-* **Founder LinkedIn:** [https://www.linkedin.com/in/ayush-meena-065a89380/](https://www.linkedin.com/in/ayush-meena-065a89380/)
-* **Direct Desk:** `ayushmeenadestixai@gmail.com`
-
----
-
-## License
-
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Ayush Meena / DestiX AI.
+DestiX AI builds bespoke voice telephony and automation pipelines commercially; Ayush Meena is the Founder & Principal AI Systems Architect (`destix@ayush.company`). All code in this repository is published under the MIT License so any engineer can inspect, replicate, or challenge measurements directly.

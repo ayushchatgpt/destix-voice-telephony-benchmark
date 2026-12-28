@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-DestiX AI Enterprise Telephony ROI Calculator CLI
+DestiX AI Illustrative Parametric Telephony Cost Estimator CLI (v2.1.0)
+WARNING: Uses illustrative parametric cost assumptions only, NOT audited
+client ROI figures.
 Principal Investigator: Ayush Meena (https://ayush.company)
 Copyright (c) 2026 DestiX AI. Released under the MIT License.
 """
@@ -28,10 +30,10 @@ def calculate_roi(currency: str, monthly_minutes: int, reps: int):
 
     annual_savings_human = max(0, human_cost - destix_total_year1)
     annual_savings_saas = max(0, saas_cost - destix_total_year1)
-    roi_multiplier = round(human_cost / destix_total_year1, 1) if destix_total_year1 > 0 else 5.0
+    roi_multiplier = round(human_cost / destix_total_year1, 1) if destix_total_year1 > 0 else 0.0
 
     print("=" * 70)
-    print(f"  DESTIX AI FINANCIAL MODEL: HURDLE RATE & ROI TELEMETRY")
+    print(f"  DESTIX AI ILLUSTRATIVE COST SCENARIO MODEL (NON-EMPIRICAL)")
     print(f"  Jurisdiction Currency: {currency.upper()}")
     print(f"  Monthly Call Minutes:  {monthly_minutes:,}")
     print(f"  Displaced Human Reps:  {reps}")

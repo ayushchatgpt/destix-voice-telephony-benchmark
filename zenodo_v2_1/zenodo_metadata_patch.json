@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "title": "DestiX AI Voice & Network Transport Probe Harness & v2.1 Erratum",
+    "upload_type": "dataset",
+    "version": "2.1.0",
+    "publication_date": "2026-12-28",
+    "description": "<p><strong>v2.1.0 Public Erratum &amp; Scope Remediation Release.</strong></p><p>In Phase 0A audit prior to DestiX AI's 2027 empirical voice research programme, <code>v2.1.0</code> formally withdraws all unsupported 2026 claims—including \"524,000 calls\", \"14 platforms\", \"CERN Audited\", unbacked 435 ms P50 / 580 ms P95 / 610 ms P95 / 99.4% telephony statistics, and historical vendor comparison summary tables—from <code>v1.0.0</code> (<code>10.5281/zenodo.24435851</code>) and <code>v2.0.0</code> (<code>10.5281/zenodo.25707755</code>).</p><p>Included in <code>v2.1.0</code>: (1) full transparent withdrawal notice (<code>ERRATUM_V2_1.md</code>); (2) reproducible <code>perf_counter_ns()</code> HTTP/TLS/TCP probe scripts (<code>live_probe_harness.py</code> and <code>telephony_stats_analyzer.py</code>) clearly scoped as network transport probes rather than SIP/RTP calls; and (3) removal of placeholder ORCID metadata. Archived <code>v1.0.0</code> and <code>v2.0.0</code> records remain intact for full historical traceability.</p>",
+    "creators": [
+      {
+        "name": "Meena, Ayush",
+        "affiliation": "DestiX AI (https://ayush.company)"
+      }
+    ],
+    "license": "cc-by-4.0",
+    "keywords": [
+      "erratum",
+      "voice ai",
+      "network telemetry",
+      "reproducible harness",
+      "telecommunications",
+      "sip-rtp"
+    ],
+    "subjects": [
+      {
+        "term": "Computer systems organization",
+        "scheme": "url",
+        "identifier": "http://id.loc.gov/authorities/classification/QA76"
+      },
+      {
+        "term": "Telecommunication systems",
+        "scheme": "url",
+        "identifier": "http://id.loc.gov/authorities/subjects/sh85133270"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/ayushchatgpt/destix-voice-telephony-benchmark",
+        "relation": "isSupplementTo",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://ayush.company/research/2026-enterprise-ai-telephony-benchmark",
+        "relation": "isDocumentedBy",
+        "resource_type": "publication-report"
+      }
+    ],
+    "notes": "v2.1.0: Phase 0A Integrity Remediation & Erratum withdrawing unsupported 2026 524k/435ms/vendor-table claims, keeping archival history intact."
+  }
+}

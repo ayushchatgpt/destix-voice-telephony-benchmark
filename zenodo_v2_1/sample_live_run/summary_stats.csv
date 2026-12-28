@@ -1,0 +1,7 @@
+target,region,n_total,n_ok,errors,error_rate_pct,mean_ms,std_ms,iqr_ms,p50_ms,p90_ms,p95_ms,p99_ms,ci95_low_ms,ci95_high_ms
+DestiX_Production_Edge,Global_Anycast,3,3,0,0.0,382.76,109.93,107.29,410.42,463.06,469.64,474.9,261.64,476.22
+Deepgram_Streaming_API,Global_ASR,3,3,0,0.0,732.4,36.71,35.7,722.55,762.93,767.98,772.02,701.62,773.03
+Groq_LPU_Inference,US_Inference,3,3,0,0.0,1501.65,1727.09,1555.36,634.68,2919.33,3204.91,3433.37,379.78,3490.49
+Cartesia_TTS_API,US_TTS,3,3,0,0.0,366.46,198.13,183.62,280.54,530.55,561.8,586.8,225.8,593.05
+Direct_Edge_API_TTFB,Production_HTTP_Edge,3,3,0,0.0,764.02,628.91,573.71,466.49,1282.49,1384.49,1466.09,339.08,1486.49
+Direct_Services_API_TTFB,Production_HTTP_Edge,3,3,0,0.0,477.44,118.73,103.92,411.15,573.84,594.17,610.44,406.66,614.51
